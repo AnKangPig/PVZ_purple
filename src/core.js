@@ -248,23 +248,24 @@
 		}
 		//每一帧时间为1/fps，保证总时间为总帧数/fps。速率则后期通过timeScale调节
 		const atl = gsap.timeline({ paused: true, defaults: { duration: 1 / fps } });
+		const sps=[];
 		for (let t of data.tracks) {
 			if(!include(t.name))continue;
 			let sp = new Sprite(), name = t.name;
 			//一开始应为隐形状态，待第一帧(默认)alpha会设为1
 			sp.alpha = 0;
-			cr.addChild(sp);
+			sps.push(sp);
 			//根据transform在atl的时间轴上为sp设置动作
 			let [ frf, Aimg ] = core.anitrans(t.transforms, atl, sp,[start,end],sheet);
 			sp.texture=Aimg||PIXI.Texture.EMPTY;
 			elements.push({ name, frf, sp })
 		}
+		cr.addChild(...sps);
 		return new core.Ani(cr, elements, atl);
 	};
 	core.anitrans = function (tlist, atl, sp, range,sheet) {
 		let last = null, frf = null, Aimg = null;
 		const [S, E] = [range[0]-1, range[1]-1];
-		const onlyalpha=(action)=>{Object.keys(action).length===1&&action.alpha!==undefined};
 
 		// 先跑状态机，得到每一帧的完整快照
 		const snaps = tlist.map(t => (last = core.parseframe(t, last,sheet)));
@@ -272,7 +273,7 @@
 		for (let i = S; i <= E; i++) {
 			const snap = snaps[i];
 			const action=(i === S)?core.snapClone(snap):core.diffframe(snaps[i-1], snap);
-			if (snap.texture&&frf === null&&(!onlyalpha(action))) {
+			if (snap.texture&&frf === null) {
 				frf=core.snapClone(snap);
 				Aimg=snap.texture;
 			}
