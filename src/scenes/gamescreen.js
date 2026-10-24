@@ -42,10 +42,10 @@
             scale:1.25
         });
         let sfbtl=gsap.timeline({repeat:-1});
-        sfbtl.timeScale(core.random(0.6,1.4));
+        sfbtl.timeScale(gsap.utils.random(0.6,1.4));
         sfbtl.add(()=>{
             sfb.play();
-            sfbtl.timeScale(core.random(0.6,1.4));
+            sfbtl.timeScale(gsap.utils.random(0.6,1.4));
         },5);
 
         
@@ -74,10 +74,10 @@
         };
 
         let wntl=gsap.timeline({repeat:-1});
-        wntl.timeScale(core.random(0.6,1.4));
+        wntl.timeScale(gsap.utils.random(0.6,1.4));
         wntl.add(()=>{
             wnbf();
-            sfbtl.timeScale(core.random(0.6,1.4));
+            sfbtl.timeScale(gsap.utils.random(0.6,1.4));
         },12);
 
 

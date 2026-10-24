@@ -631,9 +631,6 @@
 		rect.endFill();
 		return rect;
 	};
-	core.random = (min, max) => {
-		return Math.random() * (max - min) + min;
-	}
 	// 播放变调加速音频函数（比较特殊的音频播放，仅用于需要变调时）
 	core.pitchedsound = function (name, rate = 1.5) {
 		if (!name.includes(".")) name += ".ogg";

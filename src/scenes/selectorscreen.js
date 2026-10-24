@@ -68,7 +68,18 @@
 			});
             cloud.cr.zIndex=2;cloud.repeat=-1;cloud.rate=0.025;
 			//随机起始，无限重复
-            cloud.start=core.fixed(cloud.timeline._dur*Math.random());
+			const start=gsap.utils.random(-20, 60, 0.01);
+			if(start>0){
+				cloud.start=start/60*cloud.timeline._dur;
+			}else{
+				cloud.start=start;
+			}
+			const ctl=cloud.timeline;
+			const repeatde=()=>{
+				ctl.repeatDelay(gsap.utils.random(20, 40, 0.01));
+			};
+			ctl.eventCallback('onRepeat',repeatde);
+			repeatde();
             cloud.play();
 		}
 
@@ -129,7 +140,7 @@
 		ssleaves.play();
 
 		//1~2倍变速（变调）
-		let flowerpop=()=>core.pitchedsound("limbs_pop",core.fixed(core.random(1,2),2));
+		let flowerpop=()=>core.pitchedsound("limbs_pop",gsap.utils.random(1,2,0.01));
 		//右下角能被点掉的三朵小花（彩蛋）
 		const flowerA=core.animate("ss",ssgroup,{
 			listMode:'whitelist',
