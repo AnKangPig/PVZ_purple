@@ -79,6 +79,8 @@
 	//可以直接使用img
 	window.img = core.img;
 
+  //以下是该脚本需要的core函数，故写在这里。
+  
 	//加载动画JSON文件的函数
 	core.aniJSON = async function (name) {
 		const response = await fetch('./assets/animation/' + name );
