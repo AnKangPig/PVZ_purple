@@ -2,9 +2,9 @@
 
 ## 外部项目 / 工具
 
-YingFengTingYu大佬的PopStudio_Old（不包含，但animation的json是该工具提供的定义）
+YingFengTingYu大佬的[PopStudio](https://github.com/PopGameTool/PopStudio)（不包含，但animation的json是该工具提供的定义）
 
-ckcz123大佬的mota-js-server（一个本地HTTP服务器程序，即“开始游戏.exe”）
+ckcz123大佬的[mota-js-server](https://github.com/ckcz123/mota-js-server)（一个本地HTTP服务器程序，即“开始游戏.exe”）
 
 ## 使用的库
 
